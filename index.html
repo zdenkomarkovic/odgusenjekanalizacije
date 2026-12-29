@@ -33,7 +33,7 @@
     <meta property="og:url" content="https://odgusenjekanalizacije-beograd.rs/" />
     <meta property="og:title" content="Odgušenje Kanalizacije Beograd – Nikola | 060 060 97 22" />
     <meta property="og:description" content="Hitno odgušenje kanalizacije u Beogradu – dolazak za 60 minuta, 0-24. Surčin, Altina, Zemun, Novi Beograd. Hydrojet, video inspekcija, kamion cisterna." />
-    <meta property="og:image" content="https://odgusenjekanalizacije-beograd.rs/favicon.ico" />
+    <meta property="og:image" content="https://odgusenjekanalizacije-beograd.rs/media/vozilo-za-ispiranje-pod-pritiskom.jpg" />
     <meta property="og:locale" content="sr_RS" />
     <meta property="og:site_name" content="Odgušenje Kanalizacije Beograd – Nikola" />
 
@@ -51,7 +51,7 @@
       "@context": "https://schema.org",
       "@type": "Plumber",
       "name": "Odgušenje Kanalizacije Beograd – Nikola",
-      "image": "https://odgusenjekanalizacije-beograd.rs/favicon.ico",
+      "image": "https://odgusenjekanalizacije-beograd.rs/media/vozilo-za-ispiranje-pod-pritiskom.jpg",
       "url": "https://odgusenjekanalizacije-beograd.rs/",
       "telephone": "+381600609722",
       "email": "ndmitrovic97@gmail.com",
@@ -553,7 +553,7 @@
         background: var(--card);
         border: 1px solid rgba(0, 194, 255, 0.1);
         border-radius: 14px;
-        padding: 2rem 1.8rem;
+        padding: 1.2rem 1.2rem 1.6rem;
         transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
         position: relative;
         overflow: hidden;
@@ -578,9 +578,14 @@
         opacity: 1;
       }
 
-      .usluga-icon {
-        font-size: 2.4rem;
-        margin-bottom: 1rem;
+      .usluga-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 1.2rem;
       }
       .usluga-title {
         font-weight: 700;
@@ -802,6 +807,52 @@
       }
 
 
+      /* ── RADOVI ──────────────────────────────────── */
+      .radovi-grid {
+        display: grid;
+        gap: 1rem;
+        max-width: 1040px;
+        margin: 0 auto;
+      }
+      .video-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .foto-grid {
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 3rem;
+      }
+      @media (max-width: 768px) {
+        .video-grid,
+        .foto-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .radovi-grid figure {
+        background: var(--card);
+        border: 1px solid rgba(0, 194, 255, 0.1);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .radovi-grid video,
+      .radovi-grid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        background: #000;
+      }
+      .radovi-grid video {
+        aspect-ratio: 9 / 16;
+      }
+      .radovi-grid img {
+        aspect-ratio: 3 / 4;
+      }
+      .radovi-grid figcaption {
+        padding: 0.75rem 0.9rem;
+        font-size: 0.85rem;
+        line-height: 1.4;
+      }
+
       /* ── HITNA TRAKA ─────────────────────────────── */
       .hitna-traka {
         background: linear-gradient(90deg, #0f3880, #1343a8);
@@ -1018,6 +1069,7 @@
       </button>
       <nav id="nav-menu">
         <a href="#usluge" class="nav-link">Usluge</a>
+        <a href="#radovi" class="nav-link">Radovi</a>
         <a href="#zasto" class="nav-link">O nama</a>
         <a href="#recenzije" class="nav-link">Recenzije</a>
         <a href="#kontakt" class="nav-link">Kontakt</a>
@@ -1096,7 +1148,7 @@
 
       <div class="usluge-grid">
         <div class="usluga-card">
-          <div class="usluga-icon">🚿</div>
+          <img class="usluga-img" src="media/usluga-odvod-kupatilo.jpg" alt="Odvod umivaonika" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Odgušenje odvoda u kupatilu</div>
           <div class="usluga-desc">
             Brzo uklanjanje začepljenja u tušu, kadi i umivaoniku. Koristimo
@@ -1104,7 +1156,7 @@
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">🍽️</div>
+          <img class="usluga-img" src="media/usluga-kuhinja.jpg" alt="Kuhinjska sudopera" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Odgušenje kuhinjskog odvoda</div>
           <div class="usluga-desc">
             Masti, ostaci hrane i kamenac – rešavamo svako začepljenje u
@@ -1112,7 +1164,7 @@
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">🚽</div>
+          <img class="usluga-img" src="media/usluga-wc-solja.jpg" alt="WC šolja" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Odgušenje WC šolje</div>
           <div class="usluga-desc">
             Neinvazivno odgušenje toaleta bez demontaže. Rešeno za svega
@@ -1120,7 +1172,7 @@
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">🏗️</div>
+          <img class="usluga-img" src="media/usluga-spoljna-kanalizacija.jpg" alt="Sajla u kanalizacionom šahtu" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Odgušenje spoljnih kanalizacija</div>
           <div class="usluga-desc">
             Mašinsko čišćenje i ispiranje spoljnih kanalizacionih cevi pod
@@ -1128,7 +1180,7 @@
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">🎥</div>
+          <img class="usluga-img" src="media/usluga-video-inspekcija-monitor.jpg" alt="Snimak unutrašnjosti cevi na monitoru" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Video inspekcija cijevi</div>
           <div class="usluga-desc">
             Kamerom snimamo unutrašnjost cevi kako bismo precizno locirali
@@ -1136,7 +1188,7 @@
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">💦</div>
+          <img class="usluga-img" src="media/usluga-hydrojet.jpg" alt="Ispiranje šahta crevom pod pritiskom" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Hydrojet čišćenje</div>
           <div class="usluga-desc">
             Pranje cevi vodom pod visokim pritiskom – najefikasnija metoda za
@@ -1144,21 +1196,21 @@
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">🏚️</div>
+          <img class="usluga-img" src="media/usluga-septicka-jama.jpg" alt="Usisno crevo u šahtu" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Odgušenje septičkih jama</div>
           <div class="usluga-desc">
             Pražnjenje i čišćenje septičkih jama i sabirnih bunara.
           </div>
         </div>
         <div class="usluga-card">
-          <div class="usluga-icon">🚨</div>
+          <img class="usluga-img" src="media/usluga-hitne-intervencije.jpg" alt="Vozilo na noćnoj intervenciji" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Hitne intervencije 0-24</div>
           <div class="usluga-desc">
             Dostupni smo 0-24, svakog dana – vikendi i praznici uključeni.
           </div>
         </div>
         <div class="usluga-card usluga-highlight">
-          <div class="usluga-icon">🚛</div>
+          <img class="usluga-img" src="media/usluga-cisterna-7.jpg" alt="Kamion cisterna" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Kamion cisterna 7 m³</div>
           <div class="usluga-desc">
             Naš manji kamion idealan za stambene objekte, dvorišta i uže ulice –
@@ -1166,7 +1218,7 @@
           </div>
         </div>
         <div class="usluga-card usluga-highlight">
-          <div class="usluga-icon">🚚</div>
+          <img class="usluga-img" src="media/usluga-cisterna-20.jpg" alt="Veliki kamion za čišćenje kanalizacije" width="600" height="400" loading="lazy" />
           <div class="usluga-title">Kamion cisterna 20 m³</div>
           <div class="usluga-desc">
             Veći kamion za industrijske objekte, naselja i velike septičke jame.
@@ -1174,7 +1226,7 @@
           </div>
         </div>
         <div class="usluga-card usluga-woma">
-          <div class="usluga-icon">💥</div>
+          <img class="usluga-img" src="media/usluga-woma.jpg" alt="Vozilo sa opremom za ispiranje pod pritiskom" width="600" height="400" loading="lazy" />
           <div class="usluga-title">WOMA vozilo – Hidrojet pod pritiskom</div>
           <div class="usluga-desc">
             Specijalizovano WOMA vozilo za ispiranje cevi vodom pod ekstremno
@@ -1224,6 +1276,75 @@
         </div>
       </div>
     </section>
+
+    <!-- RADOVI -->
+    <section id="radovi">
+      <div class="section-tag">Sa terena</div>
+      <div class="section-title">NAŠI RADOVI</div>
+      <p class="section-sub">
+        Snimci i fotografije sa naših intervencija.
+      </p>
+
+      <div class="radovi-grid video-grid">
+        <figure>
+          <video controls playsinline preload="none" poster="media/ciscenje-sahta-sajlom-poster.jpg" aria-label="Čišćenje šahta sajlom">
+            <source src="media/ciscenje-sahta-sajlom.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Čišćenje šahta sajlom</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="media/odgusenje-dvorisnog-odvoda-poster.jpg" aria-label="Odgušenje dvorišnog odvoda">
+            <source src="media/odgusenje-dvorisnog-odvoda.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Odgušenje dvorišnog odvoda</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="media/ispiranje-sahta-pod-pritiskom-poster.jpg" aria-label="Ispiranje šahta pod pritiskom">
+            <source src="media/ispiranje-sahta-pod-pritiskom.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Ispiranje šahta pod pritiskom</figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" poster="media/nocna-intervencija-poster.jpg" aria-label="Noćna intervencija">
+            <source src="media/nocna-intervencija.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Noćna intervencija</figcaption>
+        </figure>
+      </div>
+
+      <div class="radovi-grid foto-grid">
+        <figure>
+          <img src="media/vozilo-za-ispiranje-pod-pritiskom.jpg" alt="Vozilo za ispiranje pod pritiskom – odgušenje kanalizacije Beograd" width="320" height="568" loading="lazy" />
+          <figcaption>Vozilo za ispiranje pod pritiskom</figcaption>
+        </figure>
+        <figure>
+          <img src="media/ispiranje-sahta-crevom.jpg" alt="Ispiranje šahta – odgušenje kanalizacije Beograd" width="320" height="568" loading="lazy" />
+          <figcaption>Ispiranje šahta</figcaption>
+        </figure>
+        <figure>
+          <img src="media/odgusen-dvorisni-odvod.jpg" alt="Odgušen dvorišni odvod – odgušenje kanalizacije Beograd" width="320" height="568" loading="lazy" />
+          <figcaption>Odgušen dvorišni odvod</figcaption>
+        </figure>
+        <figure>
+          <img src="media/sajla-u-kanalizacionom-sahtu.jpg" alt="Sajla u kanalizacionom šahtu – odgušenje kanalizacije Beograd" width="320" height="568" loading="lazy" />
+          <figcaption>Sajla u kanalizacionom šahtu</figcaption>
+        </figure>
+        <figure>
+          <img src="media/ispiranje-cevi.jpg" alt="Ispiranje cevi – odgušenje kanalizacije Beograd" width="320" height="568" loading="lazy" />
+          <figcaption>Ispiranje cevi</figcaption>
+        </figure>
+        <figure>
+          <img src="media/nocni-izlazak-na-teren.jpg" alt="Noćni izlazak na teren – odgušenje kanalizacije Beograd" width="320" height="568" loading="lazy" />
+          <figcaption>Noćni izlazak na teren</figcaption>
+        </figure>
+      </div>
+    </section>
+    <script>
+      const videos = document.querySelectorAll('#radovi video');
+      videos.forEach(v => v.addEventListener('play', () => {
+        videos.forEach(o => { if (o !== v) o.pause(); });
+      }));
+    </script>
 
     <!-- ZASTO MI -->
     <section id="zasto">
